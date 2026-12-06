@@ -1,0 +1,52 @@
+ATHLETICS MEET MANAGER - FIREBASE VERSION (no server, no Node.js, free)
+=======================================================================
+Everything runs in the browser. Data is stored live in Firebase Realtime Database.
+
+A) FIREBASE CONSOLE (console.firebase.google.com -> project "athletic-trawing-management")
+ 1. Build -> Realtime Database -> Create Database. Pick a location (Singapore is closest), "Start in locked mode".
+ 2. If the URL shown at the top of the Realtime Database page is NOT
+        https://athletic-trawing-management-default-rtdb.firebaseio.com
+    copy it and paste it into js/firebase-config.js  ->  databaseURL: "..."
+ 3. Realtime Database -> Rules tab -> delete everything -> paste the content of database.rules.json -> Publish.
+ 4. Build -> Authentication -> Get started -> Sign-in method -> Email/Password -> Enable -> Save.
+ 5. Authentication -> Users -> Add user -> make ONE login (e.g. officials@meet.lk + a password). Share it only with the officials.
+ 6. (After you host the site) Authentication -> Settings -> Authorized domains -> Add domain -> your site, e.g. yourname.github.io
+
+B) HOST THE FILES (GitHub Pages, free, no card, no Node.js)
+ 1. github.com -> New repository -> name "athletics-meet" -> Public -> Create.
+ 2. "uploading an existing file" -> drag ALL files/folders of this folder (index.html, admin.html, js, css, lib, img ...) -> Commit.
+ 3. Settings -> Pages -> Source: "Deploy from a branch" -> Branch: main, folder: / (root) -> Save.
+ 4. After ~1 minute the link is  https://YOURNAME.github.io/athletics-meet/
+ Alternative: app.netlify.com/drop -> drag this folder (needs only an account).
+
+C) USE
+ - Open the link on the laptop -> the launcher shows QR codes.
+ - Scoreboard (board.html) is public / read-only. Control room (admin.html) and Mobile entry (timing.html) ask for the login.
+ - Phones: scan the "Mobile entry" QR, log in once (the phone remembers it).
+
+NOTES
+ - Old data: export from the old version (Save/Load -> Download everything) and use Import here.
+ - Want NO login? Use database.rules.OPEN-no-login.json and set REQUIRE_LOGIN=false in js/firebase-config.js (anyone with the link can then edit).
+ - Free Spark plan limits are generous for one meet, but check Usage in the Firebase console if you run huge meets.
+
+D) EVENT BOARDS (added)
+ - Control room -> Events -> on each event card use "Show live on" to give it Event board 1-5. Open eventboard.html?b=1 ... ?b=5 on the extra screens (the launcher shows links + QR codes).
+ - Event boards show the live view (attempt by attempt, ranking movement, next up / call countdown) for ONE event.
+ - The Main scoreboard (board.html) lists all events: shows the live player-wise result of every event; when events update together they wait in a pending queue and are shown one by one, then it cycles through all events.
+ - No new Firebase rules needed (boards are stored under meet/meta/slots).
+
+E) v9 UPDATES
+ - HIGH JUMP / POLE VAULT: Control room -> Events -> New event -> type "Vertical jump". On the Mobile entry page the official sets the BAR height (-/+ step, Δ = change step 1/2/3/5/10 cm, SET = type height).
+   Tap an athlete (or a height chip) -> O = cleared, X = miss, PASS, UNDO LAST. Max 3 tries per height; 3 misses IN A ROW (over any heights, passes don't reset) = athlete is OUT.
+   Ranking: highest cleared height -> fewer misses at that height -> fewer misses overall (countback). Scoreboards, event boards and the report show the heights.
+ - MEET RECORDS + PERSONAL BESTS: only added/changed in Control room -> "Records & PBs" tab. Mobile entry shows a banner when a mark beats them; boards/report show MR / PB tags.
+   "Update records & PBs from results" fixes the labels and replaces the stored values after the events. Records/PBs survive "Start new meet". No new Firebase rules needed (stored under meet/meta).
+ - SEARCH (Control room): Athletes tab -> search by bib / name / province. Events tab -> search by event name or type a bib number to see only that athlete's events. Records & PBs tab -> find athlete by bib.
+ - DQ / NC: Mobile entry -> tap any athlete's attempt / height -> "ATHLETE STATUS" row (DQ, NC, CLEAR STATUS). Also in Control room -> Events -> event card -> bib + status -> Set status.
+   DQ / NC athletes are not ranked or counted for medals; the report shows DQ / NC in the Best column (NM = no valid mark).
+
+F) v10 UPDATES
+ - SHARED PLACES (ties): athletes with exactly the same mark (after countback) share the place (1=, 1=, 3). Control room -> Events -> event card -> "Ranking · ties · NMR / PB tags":
+   for each athlete choose Auto / Tied with above / Separate (e.g. after a jump-off). Scoreboards, mobile entry, report/Excel and the medal table all follow the shared places (two golds -> no silver).
+ - NMR (new meet record) and PB tags can now also be added from the MOBILE entry: tap an athlete -> "TAG BEST MARK" -> NMR / PB (tap again to remove). The same checkboxes exist in the Control room ranking list.
+   Records/PB values themselves are still entered in Control room -> Records & PBs; auto-detection still works. A manual tag belongs to that athlete's current best mark.

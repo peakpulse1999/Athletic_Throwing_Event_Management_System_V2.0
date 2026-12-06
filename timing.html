@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#071428"><title>Mark entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#071428;--ink2:#0e2347;--led:#ffb81c;--go:#19c37d;--red:#ff4d4d;--blue:#29abe2;--A:'Anton',Impact,'Arial Narrow',sans-serif;--B:'Barlow Condensed','Arial Narrow',sans-serif;--O:'Orbitron',Consolas,ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{background:var(--ink) repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 56px);color:#fff;font:600 17px var(--B);padding-bottom:calc(40px + env(safe-area-inset-bottom));min-height:100dvh}
+body.off::before{content:"Offline – reconnecting…";position:fixed;top:0;left:0;right:0;background:var(--red);text-align:center;padding:6px;z-index:99}
+.hd{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(#071428f2,#071428dd);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff22}
+.hd select{width:100%;font:700 20px var(--B);padding:12px 14px;border-radius:14px;border:1px solid #ffffff33;background:var(--ink2);color:#fff;appearance:none}
+.sub{display:flex;justify-content:space-between;color:#9fb0d6;font-size:14px;margin-top:6px;letter-spacing:.05em}
+button{font:700 20px var(--A);letter-spacing:.06em;border:0;border-radius:16px;padding:15px;color:#fff;background:#ffffff18;cursor:pointer;transition:transform .08s}button:active{transform:scale(.95)}
+.card{margin:12px 14px;padding:12px;border-radius:20px;background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1px solid #ffffff1f;border-left:7px solid var(--pc,#888);position:relative}
+.card.lead{box-shadow:0 0 0 2px #ffd40088,0 0 26px #ffd40033}
+.r1{display:flex;align-items:center;gap:11px}
+.bibp{flex:none;min-width:62px;text-align:center;background:#fff;color:#111;font:900 26px var(--O);padding:5px 8px;border-radius:7px;position:relative;box-shadow:0 2px 0 #0005}
+.bibp::before,.bibp::after{content:"";position:absolute;top:4px;width:5px;height:5px;border-radius:50%;background:#d33}.bibp::before{left:4px}.bibp::after{right:4px}.bibp{padding-top:11px}
+.flag{width:46px;height:31px;border-radius:4px;flex:none;box-shadow:0 0 0 1px #fff3}
+.nm{flex:1;min-width:0;font:400 24px/1.05 var(--A);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm small{display:block;font:600 14px var(--B);color:#9fb0d6;text-transform:none;letter-spacing:.04em}
+.rk{flex:none;font:400 24px var(--A);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;color:#9fb0d6}.rk.top{background:var(--led);color:#111}
+.r2{display:flex;gap:8px;margin-top:11px;align-items:stretch}
+.at{flex:1;border-radius:14px;border:1.5px dashed #ffffff30;background:#0003;padding:6px 4px;color:#fff;font:700 20px var(--O);display:flex;flex-direction:column;align-items:center;gap:1px}
+.at span{font:700 11px var(--B);color:#9fb0d6;letter-spacing:.2em}.at.has{border-style:solid;border-color:#ffffff44;background:#ffffff10}.at.best{border-color:var(--go);background:#19c37d22;color:#6bffbe;box-shadow:0 0 16px #19c37d44}
+.at em{font:700 10px var(--B);font-style:normal;color:var(--go);height:11px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(#10285a,#081634);border-radius:26px 26px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.9,.3,1);box-shadow:0 -20px 60px #000a;max-width:520px;margin:auto}
+.sheet.on{transform:none}.veil{position:fixed;inset:0;background:#000a;z-index:19;opacity:0;pointer-events:none;transition:.25s}.veil.on{opacity:1;pointer-events:auto}
+.sheet h3{margin:0;font:400 22px var(--A);letter-spacing:.04em;text-transform:uppercase;text-align:center}.sheet .s2{text-align:center;color:#9fb0d6;font-size:14px;letter-spacing:.1em}
+.disp{margin:10px 0;text-align:center;font:900 46px var(--O);color:var(--led);text-shadow:0 0 20px #ffb81c66;background:#0006;border-radius:16px;padding:10px;font-variant-numeric:tabular-nums}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.pad button{font:700 30px var(--O);padding:14px 0;background:#ffffff1a}
+.pad .sv{background:linear-gradient(#22d68c,#12a566)}.pad .bk{background:#ff6b6b33;color:#ff9b9b}
+.pad2{display:flex;gap:9px;margin-top:9px}.pad2 button{flex:1;font-size:17px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#fff;color:#071428;font:700 16px var(--B);padding:11px 16px;border-radius:99px;opacity:0;transition:.25s;z-index:30;display:flex;gap:12px;align-items:center;white-space:nowrap;max-width:94vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast button{padding:4px 12px;font:700 15px var(--B);background:#071428;border-radius:99px}
+.empty{text-align:center;color:#9fb0d6;padding:30px}
+
+
+.r2{flex-wrap:wrap}.r2.many .at{flex:1 1 28%}
+.at.foul{border-color:#ff4d4d99;background:#ff4d4d1c}.at.foul .rc{font-size:24px;margin:2px 0}
+.at.pass{color:#9fb0d6}
+.pad2 .foulb{background:linear-gradient(#ff5a5a,#c92a2a);display:flex;align-items:center;justify-content:center;gap:8px}.pad2 .foulb .rc{font-size:22px}
+.pad2 .passb{background:#ffffff26}
+
+/* ---- next-up / call bar ---- */
+.nb:empty{display:none}.nb{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff22;min-height:54px}
+.nb.call{background:#19c37d33;border-color:var(--go)}.nb.warn{background:#ffb81c33;border-color:var(--led)}.nb.crit,.nb.over{background:#ff4d4d44;border-color:var(--red)}
+.nbl{flex:1;min-width:0;line-height:1.1}.nbl span{display:block;font:700 12px var(--B);letter-spacing:.2em;color:#9fb0d6}
+.nbl b{display:block;font:400 20px var(--A);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.nbt{flex:none;font:900 28px var(--O);font-variant-numeric:tabular-nums}
+.nb button{flex:none;padding:10px 14px;font:700 16px var(--B);letter-spacing:.08em;border-radius:12px}
+.nbc{background:var(--led);color:#111}.nbs{background:#ff4d4d;color:#fff}
+.callb{flex:none;width:46px;padding:0;font-size:20px;border-radius:14px;background:#ffb81c26;border:1.5px solid #ffb81c88}.callb.on{background:var(--led)}
+.r2.many .callb{flex:1 1 28%;min-height:48px}
+.card.called{box-shadow:0 0 0 2px var(--led),0 0 22px #ffb81c55}
+.kb{text-align:center;color:#9fb0d6;font-size:13px;margin-top:8px;letter-spacing:.04em}
+/* ---- v9: DQ/NC, vertical jumps ---- */
+.sheet{max-height:96dvh;overflow-y:auto}.sheet.bar .pad2,.sheet.bar .stl{display:none}
+.pad2.sm button{padding:10px 4px;font-size:15px}.pad2 .rcb{background:#ffffff1a}.pad2 .rcb.on{background:var(--led);color:#111}.stl{margin:8px 0 -4px}
+.pad2 .dq{background:#ff4d4d44;color:#ffb0b0}.pad2 .nc{background:#ffb81c33;color:#ffd98a}.pad2 .stc{font-size:14px}
+.stl{font:700 13px var(--B);letter-spacing:.2em;color:#9fb0d6;text-align:center;margin:10px 0 -2px}
+.rk.st{background:#ff4d4d;color:#fff;font-size:17px;width:46px}.rk.st.nc{background:var(--led);color:#111}
+.card.dim{opacity:.6}
+.nm small .rtag{font-size:12px}
+.vrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:stretch}
+.vh{flex:none;min-width:66px;padding:5px 9px;border-radius:12px;border:1.5px solid #ffffff33;background:#ffffff10;color:#fff;font:700 15px var(--O);display:flex;flex-direction:column;align-items:center;gap:1px;letter-spacing:0}
+.vh span{font:700 13px var(--B);color:#9fb0d6;letter-spacing:.14em}
+.vh.ok{border-color:var(--go);background:#19c37d22;color:#6bffbe}.vh.ok span{color:#6bffbe}
+.vh.no{border-color:#ff4d4d99;background:#ff4d4d1c;color:#ff9b9b}.vh.no span{color:#ff9b9b}
+.vh.ps{color:#9fb0d6;border-style:dashed}
+.vh.best{box-shadow:0 0 14px #19c37d66}
+.vact{flex:1 1 130px;min-height:50px;font:400 19px var(--A);letter-spacing:.05em;border-radius:14px;background:#ffb81c26;border:1.5px solid #ffb81c88;color:#fff}
+.vact.dim{background:#ffffff14;border-color:#ffffff30;color:#9fb0d6}.vact.ok{background:#19c37d33;border-color:var(--go);color:#6bffbe}
+.nb .bb{padding:10px 11px;font-size:15px}
+.vcode{font:900 40px var(--O);letter-spacing:.05em}
+.vbig{display:flex;gap:9px;margin-top:9px}.vbig button{flex:1;font-size:24px;padding:18px 6px}
+.vbig .vo{background:linear-gradient(#22d68c,#12a566)}.vbig .vx{background:linear-gradient(#ff5a5a,#c92a2a)}
+.vbig button:disabled,.pad2 button:disabled{opacity:.35}
+</style></head><body>
+<div class="hd"><select id="pick"></select><div class="sub"><span id="s1"></span><span id="s2"></span></div><div class="nb" id="nb"></div></div>
+<div id="L"></div>
+<div class="veil" id="vl"></div>
+<div class="sheet" id="sh"><h3 id="shn"></h3><div class="s2" id="shs"></div><div class="disp" id="shd">0.00</div>
+<div class="pad" id="pad"></div>
+<div class="pad2"><button class="foulb" id="shf"><i class="rc"></i> FOUL</button><button class="passb" id="shp">PASS  ( - )</button></div>
+<div class="pad2"><button id="shc">CLEAR</button><button id="shx">REMOVE</button><button id="shq">CLOSE</button></div>
+<div class="stl">ATHLETE STATUS</div><div class="pad2 sm"><button class="dq" data-st="DQ">DQ</button><button class="nc" data-st="NC">NC</button><button class="stc" data-st="">CLEAR STATUS</button></div>
+<div class="stl">TAG BEST MARK</div><div class="pad2 sm"><button class="rcb" data-rf="mr">NMR (new meet record)</button><button class="rcb" data-rf="pb">PB</button></div>
+<div class="kb">Keyboard: digits · X = foul · - = pass · Enter = save</div></div>
+<div class="sheet" id="vs"><h3 id="vsn"></h3><div class="s2" id="vss"></div><div class="disp vcode" id="vsd"></div>
+<div class="vbig"><button class="vo" id="vo">O &nbsp;CLEARED</button><button class="vx" id="vx">X &nbsp;MISS</button></div>
+<div class="pad2"><button class="passb" id="vp">PASS ( - )</button><button id="vu">UNDO LAST</button><button id="vq">CLOSE</button></div>
+<div class="stl">ATHLETE STATUS</div><div class="pad2 sm"><button class="dq" data-st="DQ">DQ</button><button class="nc" data-st="NC">NC</button><button class="stc" data-st="">CLEAR STATUS</button></div>
+<div class="stl">TAG BEST MARK</div><div class="pad2 sm"><button class="rcb" data-rf="mr">NMR (new meet record)</button><button class="rcb" data-rf="pb">PB</button></div>
+<div class="kb">Keyboard: O = cleared · X = miss · P = pass · Backspace = undo</div></div>
+<div class="toast" id="tt"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="js/firebase-config.js"></script><script src="js/common.js"></script><script>
+let key=localStorage.tk||'',sheet=null,dig='';
+function toast(msg,undoFn){const t=$('#tt');t.innerHTML=esc(msg)+(undoFn?'<button id="ub">UNDO</button>':'');t.classList.add('on');if(undoFn)$('#ub').onclick=()=>{undoFn();t.classList.remove('on')};clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),undoFn?6000:2200)}
+function opts(){const o=[];evList().forEach(([k,e])=>{const ck=e.done?'✔ ':'';o.push([k+'|r1',ck+evLabel(e)+' — Round 1']);if(e.stage==='final')o.push([k+'|final',ck+evLabel(e)+' — FINAL 🏁'])});return o}
+$('#pick').onchange=e=>{key=localStorage.tk=e.target.value;draw()};
+const isField=ev=>isFld(ev);
+const fmtD=(d,ev)=>{const v=parseInt(d||'0',10),cs=v%100;if(isField(ev))return`${Math.floor(v/100)}.${String(cs).padStart(2,'0')}`;const s=Math.floor(v/100)%100,m=Math.floor(v/10000);return m?`${m}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`:`${s}.${String(cs).padStart(2,'0')}`};
+const valD=(d,ev)=>{const v=parseInt(d||'0',10);return isField(ev)?v/100:(Math.floor(v/10000)*60)+(Math.floor(v/100)%100)+(v%100)/100};
+function openSheet(k,i){const r=S.results[k],a=ath(r.ath);sheet={k,i,ev:r.ev};dig='';$('#sh').classList.remove('bar');$('#shn').textContent=`#${a.bib||'-'} ${a.name}`;
+ $('#shs').textContent=(r.status?'STATUS: '+r.status+' · ':'')+(isField(r.ev)?`ATTEMPT ${i+1} · type digits: 875 = 8.75 m · 1210 = 12.10 m`:`ATTEMPT ${i+1} · type digits: 1005 = 10.05 · 10530 = 1:05.30`);upd();$('#sh').classList.add('on');$('#vl').classList.add('on');rfDraw()}
+function closeSheet(){sheet=null;$('#sh').classList.remove('on','bar');if(!vs)$('#vl').classList.remove('on')}
+const upd=()=>$('#shd').textContent=sheet?fmtD(dig,sheet.ev):'0.00';
+function recMsg(ev,id,oldT,newT,k){const o=recFlags(ev,id,oldT),n=recFlags(ev,id,newT);const m=n.mr&&!o.mr,p=n.pb&&!o.pb;return m&&p?'🏅 NEW MEET RECORD + PERSONAL BEST!':m?'🏅 NEW MEET RECORD! '+fmtV(newT,ev):p?'⭐ PERSONAL BEST! '+fmtV(newT,ev):''}
+async function saveAtt(v){if(!sheet||sheet.bar)return;const{k,i,ev}=sheet,r=S.results[k],prev=getAtt(r)[i]??null,na=[...getAtt(r)];while(na.length<=i)na.push(null);na[i]=v;const nt=r.status?null:bestOf(ev,na),rm=recMsg(ev,r.ath,r.t,nt);closeSheet();await setAttempt(k,i,v);
+ toast(rm||(v==='X'?'Foul – red card':v==='-'?'Attempt not used ( - )':'Saved '+fmtV(v,ev)),()=>setAttempt(k,i,prev))}
+function saveDigits(){const t=valD(dig,sheet.ev);if(!(t>0))return toast(isField(sheet.ev)?'Enter a distance first':'Enter a time first');if(sheet.bar)return saveBar(t);saveAtt(t)}
+function openBar(ev){sheet={bar:true,ev};dig='';$('#shn').textContent='SET BAR HEIGHT';$('#shs').textContent='type digits: 185 = 1.85 m · 450 = 4.50 m';upd();$('#sh').classList.add('bar','on');$('#vl').classList.add('on')}
+function saveBar(t){const ev=sheet.ev,E=S.events[ev],b=Math.round(t*100)/100;closeSheet();patch([{c:'events',id:ev,d:{...E,bar:b,upd:Date.now()}}]);toast('Bar set to '+fmtV(b,ev)+' m')}
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join('')+'<button class="bk" data-n="b">⌫</button><button data-n="0">0</button><button class="sv" data-n="s">SAVE</button>';
+const maxD=()=>isField(sheet.ev)?5:6;
+$('#pad').onclick=e=>{const n=e.target.dataset.n;if(n==null)return;navigator.vibrate&&navigator.vibrate(12);
+ if(n==='b')dig=dig.slice(0,-1);else if(n==='s')return saveDigits();else if(dig.length<maxD())dig+=n;upd()};
+$('#shf').onclick=()=>saveAtt('X');$('#shp').onclick=()=>saveAtt('-');
+$('#shc').onclick=()=>{dig='';upd()};$('#shq').onclick=closeSheet;$('#vl').onclick=()=>{closeSheet();vsClose()};
+$('#shx').onclick=async()=>{if(!sheet||sheet.bar)return;const{k,i}=sheet,prev=getAtt(S.results[k])[i]??null;closeSheet();await setAttempt(k,i,null);if(prev!=null)toast('Attempt cleared',()=>setAttempt(k,i,prev))};
+document.addEventListener('keydown',e=>{if(vs&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const c=e.key.toLowerCase();if(c==='o'||c==='x'||c==='p'||c==='-'||c==='backspace'||c==='escape'){e.preventDefault();c==='escape'?vsClose():vAct(c==='o'?'O':c==='x'?'X':c==='backspace'?'U':'-')}return}
+ if(!sheet||e.ctrlKey||e.metaKey||e.altKey)return;const c=e.key;
+ if(/^\d$/.test(c)){if(dig.length<maxD())dig+=c;upd()}else if(c==='Backspace'){dig=dig.slice(0,-1);upd()}else if(c==='Enter')saveDigits();else if(c==='Escape')closeSheet();
+ else if(c==='x'||c==='X')saveAtt('X');else if(c==='-'||c==='/'||c==='p'||c==='P')saveAtt('-');else return;e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-call]');if(!b)return;const v=b.dataset.call;navigator.vibrate&&navigator.vibrate(15);
+ if(v==='stop'){stopCall();return toast('Call cancelled')}
+ const[ev,st]=key.split('|');const s=v==='next'?nextSlot(ev,st):{k:b.dataset.ck,i:+b.dataset.ci};if(!s||!S.results[s.k])return toast('No athlete to call');
+ callSlot(s);toast('Called #'+(ath(S.results[s.k].ath).bib||'-')+' · '+fmtClock(CALL_SECS)+' countdown started')});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(a)openSheet(a.dataset.k,+a.dataset.i)});
+// ---- vertical jumps (High Jump / Pole Vault) ----
+let vs=null;
+const vCan=(r,h)=>{const a=getAtt(r),c=vCode(a,h);return!r.status&&!vOut(a)&&c.length<3&&!c.includes('O')&&c!=='-'};
+function vSheetOpen(k,h){vs={k,h};vsDraw();$('#vs').classList.add('on');$('#vl').classList.add('on')}
+function vsClose(){vs=null;$('#vs').classList.remove('on');if(!sheet)$('#vl').classList.remove('on')}
+function vsDraw(){if(!vs)return;const r=S.results[vs.k];if(!r)return vsClose();const a=ath(r.ath),at=getAtt(r),c=vCode(at,vs.h),can=vCan(r,vs.h),out=vOut(at);
+ $('#vsn').textContent=`#${a.bib||'-'} ${a.name}`;
+ $('#vss').textContent=`BAR ${vs.h.toFixed(2)} m`+(r.status?` · STATUS: ${r.status}`:out?' · OUT (3 misses in a row)':c==='-'?' · PASSED':c.includes('O')?' · CLEARED':` · ATTEMPT ${Math.min(c.length+1,3)} OF 3`);
+ $('#vsd').textContent=c?(c==='-'?'PASS':[...c].join(' ')):'–';
+ $('#vo').disabled=$('#vx').disabled=!can;$('#vp').disabled=!(can&&c==='');$('#vu').disabled=!c;rfDraw()}
+async function vAct(c){if(!vs)return;const{k,h}=vs,r=S.results[k];if(!r)return;const prev=[...getAtt(r)],code=vCode(prev,h);
+ if(c==='U'){if(!code)return}else if(!vCan(r,h)||(c==='-'&&code!==''))return;
+ const nc=c==='U'?code.slice(0,-1):c==='-'?'-':code+c,next=vSet(prev,h,nc),nt=r.status?null:bestOf(r.ev,next),rm=c==='O'?recMsg(r.ev,r.ath,r.t,nt):'';
+ vsClose();await setAtts(k,next);
+ toast(rm||(vOut(next)&&c==='X'?'OUT – 3 misses in a row':c==='O'?'Cleared '+h.toFixed(2)+' m':c==='X'?'Miss':c==='-'?'Pass at '+h.toFixed(2)+' m':'Undone'),()=>setAtts(k,prev))}
+$('#vo').onclick=()=>vAct('O');$('#vx').onclick=()=>vAct('X');$('#vp').onclick=()=>vAct('-');$('#vu').onclick=()=>vAct('U');$('#vq').onclick=vsClose;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-vk]');if(!a)return;const h=+a.dataset.vh;if(!(h>0))return toast('Set the bar height first');navigator.vibrate&&navigator.vibrate(12);vSheetOpen(a.dataset.vk,h)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bar]');if(!b||!key)return;const ev=key.split('|')[0],E=S.events[ev];if(!E)return;const act=b.dataset.bar,step=E.step||5;navigator.vibrate&&navigator.vibrate(12);
+ if(act==='set'||E.bar==null&&act!=='step')return openBar(ev);
+ if(act==='step'){const L=[1,2,3,5,10],n=L[(L.indexOf(step)+1)%L.length];patch([{c:'events',id:ev,d:{...E,step:n,upd:Date.now()}}]);return toast('Bar step: '+n+' cm')}
+ const nb=Math.round((E.bar+(act==='up'?step:-step)/100)*100)/100;if(nb<=0)return;patch([{c:'events',id:ev,d:{...E,bar:nb,upd:Date.now()}}]);toast('Bar → '+nb.toFixed(2)+' m')});
+// manual NMR / PB tag
+function rfDraw(){const k=(sheet&&sheet.k)||(vs&&vs.k),r=k&&S.results[k];document.querySelectorAll('[data-rf]').forEach(b=>{const ok=!!(r&&r.t!=null),f=ok?recFlags(r.ev,r.ath,r.t,k):{};b.disabled=!ok;b.classList.toggle('on',!!f[b.dataset.rf])})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(!b||b.disabled)return;const k=(sheet&&sheet.k)||(vs&&vs.k);if(!k||!S.results[k])return;const w=b.dataset.rf,r=S.results[k],on=!recFlags(r.ev,r.ath,r.t,k)[w];navigator.vibrate&&navigator.vibrate(12);
+ setRecFlag(k,w);toast((on?'Tagged ':'Removed ')+(w==='mr'?'NMR':'PB')+' – #'+(ath(r.ath).bib||'-')+' '+fmtV(r.t,r.ev))});
+// DQ / NC
+document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const k=(sheet&&sheet.k)||(vs&&vs.k);if(!k||!S.results[k])return;const st=b.dataset.st,prev=S.results[k].status||'',bib=ath(S.results[k].ath).bib||'-';
+ closeSheet();vsClose();setStatus(k,st);toast(st?'#'+bib+' marked '+st:'Status cleared',()=>setStatus(k,prev))});
+function nbDrawV(ev,st){const nb=$('#nb'),E=S.events[ev],rows=Object.values(S.results).filter(r=>r.ev===ev&&r.st===st),live=rows.filter(r=>!r.status&&!vOut(getAtt(r))),b=E.bar,step=E.step||5,
+  done=b!=null&&live.length>0&&live.every(r=>{const c=vCode(getAtt(r),b);return c.includes('O')||c==='-'});
+ const h=`<div class="nbl"><span>BAR · ${live.length} STILL IN</span><b>${b!=null?b.toFixed(2)+' m':'SET BAR HEIGHT'}</b></div><button class="bb" data-bar="dn">−${step}</button><button class="bb ${done?'nbc':''}" data-bar="up">+${step}</button><button class="bb" data-bar="step" title="Change step">Δ</button><button class="bb nbc" data-bar="set">SET</button>`;
+ if(nb._h!==h){nb.innerHTML=h;nb._h=h}nb.className='nb'}
+function nbDraw(ev,st){if(isVert(ev))return nbDrawV(ev,st);const nb=$('#nb'),e=S.events[ev],n=evAtt(ev,st),c=callFor(ev),ok=canCall(ev);
+ let h;
+ if(c){const a=ath(c.ath);h=`<div class="nbl"><span>ON THE MARK · ${attLbl(ev,st,c.i)}</span><b>#${esc(a.bib||'-')} ${esc(a.name)}</b></div><div class="nbt" id="nbt"></div><button class="nbs" data-call="stop">STOP</button>`}
+ else{const s=nextSlot(ev,st);if(!s){const any=Object.values(S.results).some(r=>r.ev===ev&&r.st===st);h=`<div class="nbl"><span>${any?'COMPLETE':'NEXT UP'}</span><b>${any?'All attempts recorded':'—'}</b></div>`}
+  else{const a=ath(s.ath);h=`<div class="nbl"><span>NEXT UP${n>1?' · '+attLbl(ev,st,s.i):''}</span><b>#${esc(a.bib||'-')} ${esc(a.name)}</b></div>${ok?'<button class="nbc" data-call="next">📢 CALL</button>':''}`}}
+ if(nb._h!==h){nb.innerHTML=h;nb._h=h}nbTick(ev,st)}
+function nbTick(ev,st){const nb=$('#nb');if(!nb)return;if(!ev||isVert(ev)){return}const c=callFor(ev),cl='nb'+(c?' call '+callState(c):'');if(nb.className!==cl)nb.className=cl;
+ if(c){const t=$('#nbt');if(t){const L=callLeft(c),x=L<=0?'TIME':fmtClock(L);if(t.textContent!==x)t.textContent=x}}}
+setInterval(()=>{const[ev,st]=(key||'|').split('|');if(S.events[ev])nbTick(ev,st)},250);
+function draw(){
+ const o=opts();if(!o.length){$('#pick').innerHTML='';$('#nb').innerHTML='';$('#nb')._h='';$('#L').innerHTML='<div class="empty">No events yet.<br>Create them in the control room.</div>';return}
+ if(!o.some(x=>x[0]===key)){const l=latestEvent();key=l+'|'+S.events[l].stage}
+ $('#pick').innerHTML=o.map(([v,l])=>`<option value="${v}" ${v===key?'selected':''}>${esc(l)}</option>`).join('');
+ const[ev,st]=key.split('|'),e=S.events[ev],n=evAtt(ev,st),f=isField(ev),c=cmpRes(ev);
+ const all=Object.entries(S.results).filter(([k,r])=>r.ev===ev&&r.st===st).map(([k,r])=>({k,...r}));
+ const ranked=[...all].filter(r=>r.t!=null).sort(c),rn=rankNums(ranked,ev),rankOf=k=>{const i=ranked.findIndex(r=>r.k===k);return i<0?null:rn[i]},tiedN=k=>{const x=rankOf(k);return x==null?0:rn.filter(y=>y===x).length};
+ nbDraw(ev,st);const cl=callFor(ev),ok=canCall(ev);
+ $('#s1').textContent=`${st==='final'?'FINAL':'ROUND 1'} · ${all.length} athletes`;$('#s2').textContent=isVert(ev)?'highest cleared height · 3 attempts per height':`${evCarry(ev,st)?'Round 1 + Final = '+n+' attempts':n+' attempt'+(n>1?'s':'')} · ${f?'longest distance':'fastest time'} counts`;
+ all.sort((a,b)=>(+ath(a.ath).bib||9999)-(+ath(b.ath).bib||9999)||ath(a.ath).name.localeCompare(ath(b.ath).name));
+ $('#L').innerHTML=all.map(r=>{const a=ath(r.ath),at=getAtt(r),rk=rankOf(r.k),pc=(PROV[a.prov]||['#888'])[0],bi=r.t!=null?at.indexOf(r.t):-1;
+  const own=ok&&!isVert(ev)?ownSlot(r.k):null,isC=cl&&cl.k===r.k;
+  const vt=isVert(ev),tg=recTags(ev,r.ath,r.t,r.k),rkh=r.status?`<div class="rk st ${r.status==='NC'?'nc':''}" title="${stName[r.status]||''}">${r.status}</div>`:`<div class="rk ${rk&&rk<=3?'top':''}">${rk??'–'}${tiedN(r.k)>1?'=':''}</div>`;
+  let r2;
+  if(vt){const L=vList(at),b=e.bar,out=vOut(at),code=b!=null?vCode(at,b):'',lastH=L.length?L[L.length-1].h:b;
+   const chips=L.map(x=>{const cl=x.a.includes('O')?'ok':x.a==='-'?'ps':x.a==='XXX'?'no':'';return`<button class="vh ${cl} ${r.t===x.h?'best':''}" data-vk="${r.k}" data-vh="${x.h}"><b>${x.h.toFixed(2)}</b><span>${x.a==='-'?'PASS':[...x.a].join(' ')}</span></button>`}).join('');
+   const lab=r.status?r.status:out?'OUT':b==null?'SET BAR FIRST':code.includes('O')?'✔ '+b.toFixed(2):code==='-'?'PASS '+b.toFixed(2):'MARK '+b.toFixed(2)+(code?' · '+[...code].join(' '):''),
+     lc=r.status||out?'dim':code.includes('O')||code==='-'?'ok':'';
+   r2=`<div class="vrow">${chips}<button class="vact ${lc}" data-vk="${r.k}" data-vh="${(out||r.status)?lastH:b}">${lab}</button></div>`}
+  else r2=`<div class="r2 ${n>3?'many':''}">${Array.from({length:n},(_,i)=>{const v=at[i],b=i===bi;return`<button class="at ${v!=null?'has':''} ${b?'best':''} ${v==='X'?'foul':''} ${v==='-'?'pass':''}" data-k="${r.k}" data-i="${i}"><span>${attLbl(ev,st,i)}</span>${attHTML(v,ev)}<em>${b?'BEST':''}</em></button>`}).join('')}${own?`<button class="callb ${isC?'on':''}" data-call="slot" data-ck="${r.k}" data-ci="${own.i}" title="Call athlete">📢</button>`:''}</div>`;
+  return`<div class="card ${rk===1?'lead':''} ${isC?'called':''} ${r.status?'dim':''}" style="--pc:${pc}"><div class="r1"><div class="bibp">${esc(a.bib||'–')}</div>${flag(a.prov)}<div class="nm">${esc(a.name)}<small>${esc(a.prov)}${vt&&r.t!=null?' · best '+r.t.toFixed(2):''}${tg}</small></div>${rkh}</div>${r2}</div>`}).join('')||'<div class="empty">No athletes in this event yet.</div>';
+}
+connect(()=>{draw();vsDraw();if(sheet)rfDraw()});
+</script></body></html>
